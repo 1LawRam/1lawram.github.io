@@ -1,0 +1,41 @@
+/* Academic Command Center entry: a small gear beside the brand and a private-access sheet.
+   Uses the site's own tokens so it reads as part of the portfolio. */
+.nav-start{display:flex;align-items:center;gap:6px}
+.acc-btn{
+  width:36px;height:36px;display:grid;place-items:center;border-radius:50%;
+  color:var(--ink-3);transition:background var(--t-1), color var(--t-1), transform var(--t-3) var(--e-out);
+}
+.acc-btn:hover,.acc-btn:focus-visible{background:var(--paper-2);color:var(--ink);transform:rotate(60deg)}
+.acc-btn svg{width:18px;height:18px}
+
+.acc-dlg{
+  margin:auto;
+  width:min(440px, calc(100vw - 32px));padding:0;border:1.5px solid var(--ink);border-radius:var(--r-l);
+  background:var(--card);color:var(--ink);box-shadow:var(--shadow-hard-lg);
+  opacity:0;transform:translateY(10px) scale(.97);
+  transition:opacity var(--t-2) var(--e-out), transform var(--t-2) var(--e-out), overlay var(--t-2) allow-discrete, display var(--t-2) allow-discrete;
+}
+.acc-dlg[open]{opacity:1;transform:none}
+@starting-style{.acc-dlg[open]{opacity:0;transform:translateY(10px) scale(.97)}}
+.acc-dlg::backdrop{background:rgba(19,18,16,0);transition:background var(--t-2) var(--e-out), overlay var(--t-2) allow-discrete, display var(--t-2) allow-discrete}
+.acc-dlg[open]::backdrop{background:rgba(19,18,16,.45)}
+@starting-style{.acc-dlg[open]::backdrop{background:rgba(19,18,16,0)}}
+.acc-in{padding:26px 26px 22px}
+.acc-k{display:flex;align-items:center;gap:8px;font:600 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.acc-k i{width:8px;height:8px;border-radius:50%;background:var(--signal)}
+.acc-dlg h2{font-family:var(--display);font-size:30px;line-height:1.02;letter-spacing:-.03em;margin:14px 0 10px}
+.acc-dlg p{color:var(--ink-2);font-size:15px;line-height:1.5}
+.acc-lock{display:flex;gap:10px;align-items:flex-start;margin:18px 0 20px;padding:12px 14px;border-radius:var(--r-m);background:var(--paper-2);font-size:13.5px;color:var(--ink-2);line-height:1.45}
+.acc-lock svg{width:18px;height:18px;flex:none;margin-top:1px;color:var(--ink)}
+.acc-acts{display:flex;gap:10px;align-items:center}
+.acc-go{
+  display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;
+  background:var(--ink);color:var(--paper);font-weight:650;font-size:14.5px;
+  transition:transform var(--t-2) var(--e-out), background var(--t-1);
+}
+.acc-go:hover{transform:translateY(-2px)}
+.acc-go svg{width:16px;height:16px;transition:transform var(--t-2) var(--e-out)}
+.acc-go:hover svg{transform:translate(2px,-2px)}
+.acc-x{margin-left:auto;height:44px;padding:0 14px;border-radius:999px;font-weight:600;font-size:14px;color:var(--ink-2)}
+.acc-x:hover{background:var(--paper-2);color:var(--ink)}
+@media (prefers-reduced-motion: reduce){.acc-btn,.acc-btn:hover{transform:none}.acc-dlg,.acc-dlg::backdrop{transition:none}}
