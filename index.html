@@ -32,6 +32,7 @@
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="acc.css">
 <script>
 
 (function () {
@@ -79,10 +80,15 @@
 <a class="skip" href="#work">Skip to work</a>
 
 <header class="nav" id="nav">
+  <div class="nav-start">
   <a class="brand" href="#top" aria-label="Lawrence Lei-Ramirez — top of page">
     <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 27.7 9.25v13.5L16 29.5 4.3 22.75V9.25Z" fill="var(--signal)" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round"/><circle cx="16" cy="16" r="5" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.4"/></svg>
     <span class="brand-name">Lawrence Lei-Ramirez</span>
   </a>
+    <button class="acc-btn" id="accBtn" type="button" aria-label="Academic Command Center (private)" aria-haspopup="dialog" aria-expanded="false" title="Academic Command Center">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+  </div>
   <nav class="nav-links" aria-label="Primary">
     <a href="#top">Home</a>
     <a href="#work">Work</a>
@@ -99,6 +105,20 @@
     </button>
   </div>
 </header>
+
+
+<dialog class="acc-dlg" id="accDlg" aria-labelledby="accTitle">
+  <div class="acc-in">
+    <div class="acc-k"><i></i>Private</div>
+    <h2 id="accTitle">Academic Command Center</h2>
+    <p>My school planner: classes, grades, study plans and Academic Wrapped. The same app runs on my Mac and on the web.</p>
+    <div class="acc-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span>Only my signed-in account can open it. Everyone else sees a sign-in page, and no data is stored on this site.</span></div>
+    <div class="acc-acts">
+      <a class="acc-go" href="#" rel="noopener">Open<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      <button class="acc-x" type="button" data-acc-close>Close</button>
+    </div>
+  </div>
+</dialog>
 
 <div class="index-panel" id="indexPanel" role="dialog" aria-modal="true" aria-label="Site index">
   <div class="index-in">
@@ -650,6 +670,7 @@
 
 <script src="intro.js"></script>
 <script src="script.js"></script>
+<script src="acc.js"></script>
 <script src="characters.js"></script>
 <script src="bench-tv.js"></script>
 <script src="makerworld.js"></script>
